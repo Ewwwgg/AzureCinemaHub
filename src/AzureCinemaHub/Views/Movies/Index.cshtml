@@ -1,0 +1,39 @@
+@model IReadOnlyList<Movie>
+@{
+    ViewData["Title"] = "Каталог";
+    string? query = ViewBag.Query as string;
+}
+<div class="catalog-banner"><p class="eyebrow">AZURE CINEMA</p><h1>Кінотека</h1><p class="muted">Навчальні фільми й демонстраційні відео в одному місці.</p></div>
+<section id="catalog" class="catalog" aria-labelledby="catalog-title">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">БІБЛІОТЕКА</p>
+            <h2 id="catalog-title">Каталог фільмів</h2>
+        </div>
+        <form class="search" asp-controller="Movies" asp-action="Index" method="get">
+            <label for="q" class="sr-only">Назва фільму</label>
+            <input type="search" id="q" name="q" value="@query" maxlength="120" placeholder="Пошук за назвою" />
+            <button type="submit" class="button secondary">Пошук</button>
+        </form>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(query))
+    {
+        <p class="muted">Результати пошуку «@query» · <a asp-action="Index" asp-fragment="catalog">Скинути</a></p>
+    }
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <p class="eyebrow">КІНОТЕКА</p>
+            <h3>@(string.IsNullOrWhiteSpace(query) ? "Фільмів поки немає" : "Нічого не знайдено")</h3>
+            <p>@(string.IsNullOrWhiteSpace(query) ? "Додані адміністратором фільми з’являться тут." : "Спробуйте іншу назву або коротший запит.")</p>
+            @if (User.IsInRole("Admin") && string.IsNullOrWhiteSpace(query))
+            {
+                <a class="button" asp-action="Create">Додати фільм</a>
+            }
+        </div>
+    }
+    else
+    {
+        <partial name="_MovieCards" model="Model" />
+    }
+</section>

@@ -1,0 +1,21 @@
+@model Movie
+@{
+    ViewData["Title"] = Model.Title;
+}
+<a class="back" asp-action="Index" asp-fragment="catalog"><span aria-hidden="true">←</span> До каталогу</a>
+<article class="detail">
+    <div class="poster poster-@(Model.Id % 3)" aria-hidden="true">
+        <span class="poster-orbit"></span>
+        <span class="poster-play">▶</span>
+        <span class="poster-num">@Model.Id.ToString("00") / CINEMA</span>
+    </div>
+    <div>
+        <p class="eyebrow">ПРО ФІЛЬМ</p>
+        <h1>@Model.Title</h1>
+        <p class="description">@Model.Description</p>
+        <p class="muted">Додано <time datetime="@Model.CreatedAt.ToString("O")">@Model.CreatedAt.ToString("dd.MM.yyyy")</time></p>
+        <a class="button" asp-action="Watch" asp-route-id="@Model.Id">
+            <span aria-hidden="true">▶</span> @(User.Identity?.IsAuthenticated == true ? "Дивитися" : "Увійти й дивитися")
+        </a>
+    </div>
+</article>

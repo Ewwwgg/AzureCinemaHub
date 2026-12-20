@@ -1,0 +1,20 @@
+@model LoginInput
+@{
+    ViewData["Title"] = "Вхід";
+}
+<a class="back" asp-controller="Movies" asp-action="Index"><span aria-hidden="true">←</span> До каталогу</a>
+<section class="form-panel compact" aria-labelledby="login-title">
+    <p class="eyebrow">ОСОБИСТИЙ ДОСТУП</p>
+    <h1 id="login-title">Вхід до кінотеатру</h1>
+    <p class="muted">Для перегляду фільмів введіть пароль доступу. Адміністратор може також керувати каталогом.</p>
+    <form asp-action="Login" method="post" class="form-stack">
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+        <div class="field">
+            <label asp-for="Password">Пароль</label>
+            <input asp-for="Password" type="password" autocomplete="current-password" required />
+            <span asp-validation-for="Password" class="validation"></span>
+        </div>
+        <button class="button" type="submit">Увійти</button>
+    </form>
+</section>

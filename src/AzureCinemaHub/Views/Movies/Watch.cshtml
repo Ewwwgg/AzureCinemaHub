@@ -1,0 +1,24 @@
+@model Movie
+@{
+    ViewData["Title"] = Model.Title;
+    string? videoUrl = ViewBag.VideoUrl as string;
+}
+<a class="back" asp-action="Index" asp-fragment="catalog"><span aria-hidden="true">←</span> До каталогу</a>
+<article class="watch">
+    <p class="eyebrow">ОНЛАЙН-ПЕРЕГЛЯД</p>
+    <h1>@Model.Title</h1>
+    <p class="description">@Model.Description</p>
+    @if (string.IsNullOrWhiteSpace(videoUrl))
+    {
+        <div class="empty" role="status">Посилання на відео тимчасово недоступне. Спробуйте оновити сторінку.</div>
+    }
+    else
+    {
+        <div class="screen">
+            <video src="@videoUrl" controls preload="metadata" playsinline aria-label="@Model.Title">
+                Ваш браузер не підтримує HTML5-відео.
+            </video>
+        </div>
+        <p class="player-note"><strong>Тимчасовий доступ:</strong> посилання діє 120 хвилин. Якщо термін минув, оновіть сторінку.</p>
+    }
+</article>

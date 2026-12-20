@@ -1,0 +1,17 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${CINEMA_SQL_PASSWORD:?Set CINEMA_SQL_PASSWORD}
+    ports: ["127.0.0.1:1433:1433"]
+    volumes: [cinema_sql:/var/opt/mssql]
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+    command: azurite-blob --blobHost 0.0.0.0 --location /data
+    ports: ["127.0.0.1:10000:10000"]
+    volumes: [cinema_azurite:/data]
+volumes:
+  cinema_sql:
+  cinema_azurite:

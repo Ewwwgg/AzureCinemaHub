@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+.env
+.env.*
+*.user
+secrets.json
+.azure/
+.artifacts/
+playwright-report/
+test-results/
+*.log
+*.zip
+node_modules/
+publish/

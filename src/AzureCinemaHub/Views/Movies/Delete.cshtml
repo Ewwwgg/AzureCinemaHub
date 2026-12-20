@@ -1,0 +1,17 @@
+@model Movie
+@{
+    ViewData["Title"] = "Видалити фільм";
+}
+<a class="back" asp-action="Manage"><span aria-hidden="true">←</span> До адмінпанелі</a>
+<section class="form-panel" aria-labelledby="delete-title">
+    <p class="eyebrow">КЕРУВАННЯ КІНОТЕКОЮ</p>
+    <h1 id="delete-title">Видалити фільм?</h1>
+    <p>Фільм «<strong>@Model.Title</strong>» буде вилучено з каталогу, а його відеофайл буде видалено зі сховища.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-stack">
+        <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+        <div class="actions">
+            <a class="button secondary" asp-action="Manage">Скасувати</a>
+            <button class="button danger" type="submit">Видалити фільм</button>
+        </div>
+    </form>
+</section>

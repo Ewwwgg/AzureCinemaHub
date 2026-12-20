@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#11141c" />
+    <title>@ViewData["Title"] | Azure Cinema</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти до вмісту</a>
+    <header class="topbar">
+        <div class="shell nav-row">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark" aria-hidden="true">▶</span>
+                <span>Azure <b>Cinema</b><small>НАВЧАЛЬНИЙ КІНОТЕАТР</small></span>
+            </a>
+            <nav aria-label="Головна навігація">
+                <a asp-controller="Movies" asp-action="Index">Каталог</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Movies" asp-action="Manage">Адмінпанель</a>
+                    }
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button class="plain" type="submit">Вийти</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Вхід</a>
+                }
+            </nav>
+        </div>
+    </header>
+    <main id="main" class="shell content">@RenderBody()</main>
+    <footer class="footer">
+        <div class="shell footer-row">
+            <span><strong>Azure Cinema</strong> · Навчальний проєкт IT STEP</span>
+            <span>Приватне зберігання · Доступ за тимчасовим посиланням</span>
+        </div>
+    </footer>
+</body>
+</html>

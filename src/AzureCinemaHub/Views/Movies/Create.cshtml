@@ -1,0 +1,30 @@
+@model MovieUpload
+@{
+    ViewData["Title"] = "Додати фільм";
+}
+<a class="back" asp-action="Index" asp-fragment="catalog"><span aria-hidden="true">←</span> До каталогу</a>
+<section class="form-panel" aria-labelledby="form-title">
+    <p class="eyebrow">КЕРУВАННЯ КІНОТЕКОЮ</p>
+    <h1 id="form-title">Додати фільм</h1>
+    <p class="muted">Додайте назву, опис і відеофайл. Відео буде збережене в приватному сховищі.</p>
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="form-stack">
+        <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+        <div class="field">
+            <label asp-for="Title">Назва</label>
+            <input asp-for="Title" required />
+            <span asp-validation-for="Title" class="validation"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Description">Опис</label>
+            <textarea asp-for="Description" rows="5" required></textarea>
+            <span asp-validation-for="Description" class="validation"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Video">Відеофайл</label>
+            <input asp-for="Video" type="file" accept="video/mp4,.mp4" aria-describedby="video-hint" required />
+            <small id="video-hint" class="muted">Формат MP4, до 50 МіБ.</small>
+            <span asp-validation-for="Video" class="validation"></span>
+        </div>
+        <button class="button" type="submit">Завантажити фільм</button>
+    </form>
+</section>

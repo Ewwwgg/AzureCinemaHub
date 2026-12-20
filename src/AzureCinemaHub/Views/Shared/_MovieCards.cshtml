@@ -1,0 +1,18 @@
+@model IReadOnlyList<Movie>
+<div class="cards">
+            @foreach (var movie in Model)
+            {
+                <article class="card">
+                    <a class="poster poster-@(movie.Id % 3)" asp-controller="Movies" asp-action="Details" asp-route-id="@movie.Id" aria-label="Докладніше: @movie.Title">
+                        <span class="poster-orbit"></span>
+                        <span class="poster-play" aria-hidden="true">▶</span>
+                        <span class="poster-num" aria-hidden="true">@movie.Id.ToString("00") / CINEMA</span>
+                    </a>
+                    <div class="card-copy">
+                        <time datetime="@movie.CreatedAt.ToString("O")">@movie.CreatedAt.ToString("dd.MM.yyyy")</time>
+                        <h3><a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.Id">@movie.Title</a></h3>
+                        <p>@movie.Description</p>
+                    </div>
+                </article>
+            }
+        </div>

@@ -1,0 +1,25 @@
+@model MovieEdit
+@{
+    ViewData["Title"] = "Редагувати фільм";
+}
+<a class="back" asp-action="Manage"><span aria-hidden="true">←</span> До адмінпанелі</a>
+<section class="form-panel" aria-labelledby="edit-title">
+    <p class="eyebrow">КЕРУВАННЯ КІНОТЕКОЮ</p>
+    <h1 id="edit-title">Редагувати фільм</h1>
+    <p class="muted">Змінюються лише назва й опис. Відеофайл залишиться без змін.</p>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="form-stack">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+        <div class="field">
+            <label asp-for="Title">Назва</label>
+            <input asp-for="Title" required />
+            <span asp-validation-for="Title" class="validation"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Description">Опис</label>
+            <textarea asp-for="Description" rows="5" required></textarea>
+            <span asp-validation-for="Description" class="validation"></span>
+        </div>
+        <button class="button" type="submit">Зберегти зміни</button>
+    </form>
+</section>

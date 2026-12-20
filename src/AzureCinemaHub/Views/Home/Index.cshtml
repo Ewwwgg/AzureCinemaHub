@@ -1,0 +1,33 @@
+@model IReadOnlyList<Movie>
+@{
+    ViewData["Title"] = "Головна";
+}
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-art" aria-hidden="true"><span></span><i></i></div>
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> КІНОТЕКА IT STEP</p>
+        <h1 id="hero-title">Ваш сеанс<br /><em>починається тут.</em></h1>
+        <p class="lead">Обирайте фільм і дивіться його прямо в браузері. Відео зберігаються приватно й відкриваються за тимчасовим посиланням.</p>
+        <a asp-controller="Movies" asp-action="Index" asp-fragment="catalog" class="button">Перейти до фільмів <span aria-hidden="true">↓</span></a>
+    </div>
+</section>
+<section class="catalog" aria-labelledby="latest-title">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">БІБЛІОТЕКА</p>
+            <h2 id="latest-title">Нещодавно додані</h2>
+        </div>
+        <a class="button secondary" asp-controller="Movies" asp-action="Index">Усі фільми <span aria-hidden="true">→</span></a>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <h3>Незабаром тут будуть фільми</h3>
+            <p>Додані адміністратором відео автоматично з’являться в бібліотеці.</p>
+        </div>
+    }
+    else
+    {
+        <partial name="_MovieCards" model="Model" />
+    }
+</section>

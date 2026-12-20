@@ -1,0 +1,39 @@
+@model IReadOnlyList<Movie>
+@{
+    ViewData["Title"] = "Адмінпанель";
+}
+<section class="manage" aria-labelledby="manage-title">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">КЕРУВАННЯ КІНОТЕКОЮ</p>
+            <h1 id="manage-title">Фільми</h1>
+        </div>
+        <a class="button" asp-action="Create">Додати фільм <span aria-hidden="true">＋</span></a>
+    </div>
+    @if (TempData["Notice"] is string notice)
+    {
+        <p class="notification" role="status">@notice</p>
+    }
+    @if (Model.Count == 0)
+    {
+        <div class="empty"><h2>Фільмів поки немає</h2><p>Додайте перше відео до каталогу.</p></div>
+    }
+    else
+    {
+        <ul class="manage-list">
+            @foreach (var movie in Model)
+            {
+                <li>
+                    <div>
+                        <a class="manage-title" asp-action="Details" asp-route-id="@movie.Id">@movie.Title</a>
+                        <small>Додано @movie.CreatedAt.ToString("dd.MM.yyyy")</small>
+                    </div>
+                    <div class="actions">
+                        <a class="button secondary" asp-action="Edit" asp-route-id="@movie.Id">Редагувати</a>
+                        <a class="button danger-outline" asp-action="Delete" asp-route-id="@movie.Id">Видалити</a>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</section>

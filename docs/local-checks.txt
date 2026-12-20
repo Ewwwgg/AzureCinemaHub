@@ -1,0 +1,16 @@
+Uploaded original demo: Тиха орбіта
+Uploaded original demo: Північний маяк
+Uploaded original demo: Останній сигнал
+Ready after restart
+PASS: after app restart, three original movies still loaded from SQL Server
+PASS: upload rejected invalid MP4
+PASS: admin upload, public metadata without signed URL
+PASS: catalog title search and movie edit
+PASS: private blob without SAS HTTP 403; Read SAS sp=r sr=b and 120 min; range HTTP 206
+PASS: HTML5 decoded and played MP4; write HTTP 403, delete HTTP 403, CSRF HTTP 400, viewer admin HTTP 403
+PASS: admin removed metadata and blob, removed detail returns 404
+PASS: desktop and mobile screenshots from running MVC site; no JS errors
+PASS: private container verified; signed read-only SAS already expired -> HTTP 403
+PASS: isolated Azurite outage returns a safe upload error
+PASS: Error log for Blob outage
+PASS: app log contains no SAS URL or credential markers
